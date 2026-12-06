@@ -29,6 +29,25 @@ try {
     var quiet = run({ LINT_RULE: "warn", LINT_QUIET: "1" });
     assert.strictEqual(quiet.status, 0, quiet.stdout + quiet.stderr);
     assert.doesNotMatch(quiet.stdout + quiet.stderr, /Missing semicolon/);
+    var silent = run({ LINT_SILENT: "1" });
+    assert.strictEqual(silent.status, 0, silent.stdout + silent.stderr);
+    var terminated = run({ LINT_CALLBACK: callback, LINT_TERMINATE: "1" });
+    assert.notStrictEqual(terminated.status, 0, terminated.stdout + terminated.stderr);
+    assert.strictEqual(JSON.parse(fs.readFileSync(callback, "utf8")).errorCount, 2);
+    var nested = path.join(temp, "nested");
+    fs.mkdirSync(nested);
+    var nestedInput = path.join(nested, "input.js");
+    fs.copyFileSync(fixture, nestedInput);
+    fs.writeFileSync(path.join(temp, ".eslintrc.json"), JSON.stringify({
+        root: true,
+        env: { node: true },
+        rules: { semi: ["error", "always"] },
+        overrides: [{ files: ["nested/*.js"], rules: { semi: "off" } }]
+    }));
+    var discovered = run({ LINT_FIXTURE: nestedInput, LINT_DISCOVERY: "1" });
+    assert.strictEqual(discovered.status, 0, discovered.stdout + discovered.stderr);
+    var parentRules = run({ LINT_DISCOVERY: "1" });
+    assert.notStrictEqual(parentRules.status, 0, parentRules.stdout + parentRules.stderr);
     fs.writeFileSync(config, JSON.stringify({ env: { node: true }, rules: { semi: ["warn", "always"] } }));
     var custom = run({ LINT_CONFIG: config, LINT_CALLBACK: callback, LINT_OUTPUT: report });
     assert.strictEqual(custom.status, 0, custom.stdout + custom.stderr);
