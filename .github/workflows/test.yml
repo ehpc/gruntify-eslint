@@ -17,8 +17,10 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci --legacy-peer-deps --ignore-scripts
-      - run: npm install --no-save --no-package-lock --legacy-peer-deps --ignore-scripts grunt@1.6.1
+      - run: npm install --prefix "$RUNNER_TEMP/grunt" --ignore-scripts grunt@1.6.1
       - run: npm test
+        env:
+          NODE_PATH: ${{ runner.temp }}/grunt/node_modules
   audit:
     runs-on: ubuntu-latest
     steps:
