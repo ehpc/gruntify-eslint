@@ -5,6 +5,11 @@ gruntify-eslint
 
 Grunt plugin for Eslint
 
+This version requires Node.js 18.18 or later (or Node.js 20.9 or later) and
+uses ESLint 9 with the existing `.eslintrc` configuration format. ESLint 9
+changes some linting rules and parser behavior; review your configuration when
+upgrading.
+
 ## Getting Started
 
 If you haven't used [grunt][] before, be sure to check out the [Getting Started][] guide, as it explains how to create a [gruntfile][Getting Started] as well as install and use grunt plugins. Once you're familiar with that process, install this plugin with this command:
