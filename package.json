@@ -12,19 +12,19 @@
     "email": "gyandeeps@gmail.com"
   },
   "dependencies": {
-    "eslint": "^4.0.0"
+    "eslint": "^9.39.2"
   },
   "devDependencies": {
-    "shelljs": "~0.3.0"
+    "shelljs": "^0.10.0"
   },
   "peerDependencies": {
     "grunt": ">=0.4.5"
   },
   "engines": {
-    "node": ">=0.10.0"
+    "node": "^18.18.0 || ^20.9.0 || >=21.1.0"
   },
   "scripts": {
-    "test": "grunt",
+    "test": "node test/run.js",
     "patch": "node Makefile.js patch",
     "minor": "node Makefile.js minor",
     "major": "node Makefile.js major"
