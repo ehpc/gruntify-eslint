@@ -34,9 +34,14 @@ jobs:
       - run: npm audit --audit-level=low
   peer-audit:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        grunt: ["1.6.1", "latest"]
     steps:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install --prefix "$RUNNER_TEMP/grunt" --ignore-scripts --no-audit grunt@1.6.1
+      - run: npm install --prefix "$RUNNER_TEMP/grunt" --ignore-scripts --no-audit grunt@${{ matrix.grunt }}
+      - run: npm ls --prefix "$RUNNER_TEMP/grunt" grunt
       - run: npm audit --prefix "$RUNNER_TEMP/grunt" --audit-level=low
