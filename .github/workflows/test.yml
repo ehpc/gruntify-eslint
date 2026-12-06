@@ -31,3 +31,11 @@ jobs:
         with:
           node-version: 20
       - run: npm audit --audit-level=low
+  peer-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --prefix "$RUNNER_TEMP/grunt" --ignore-scripts --no-audit grunt@1.6.1
+      - run: npm audit --prefix "$RUNNER_TEMP/grunt" --audit-level=low
