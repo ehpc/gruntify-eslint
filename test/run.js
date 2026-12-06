@@ -11,12 +11,11 @@ var fixture = path.join(__dirname, "fixtures", "input.js");
 var report = path.join(temp, "report.txt");
 var callback = path.join(temp, "callback.json");
 var config = path.join(temp, "eslint.json");
-var grunt = require.resolve("grunt/bin/grunt");
-var gruntfile = path.join(__dirname, "Gruntfile.js");
+var invoke = path.join(__dirname, "invoke.js");
 
 function run(extra) {
     var env = Object.assign({}, process.env, { LINT_FIXTURE: input, LINT_RULE: "error" }, extra);
-    return spawnSync(process.execPath, [grunt, "--gruntfile", gruntfile, "--no-color", "eslint:sample"], { env: env, encoding: "utf8" });
+    return spawnSync(process.execPath, [invoke], { env: env, encoding: "utf8" });
 }
 
 try {
